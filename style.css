@@ -1,0 +1,387 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-bg: #0a1128;
+    --secondary-bg: #1a1f3a;
+    --accent-blue: #4a90e2;
+    --accent-cyan: #58d4ff;
+    --accent-purple: #9d5cff;
+    --text-primary: #e8edf5;
+    --text-secondary: #b8c5d6;
+    --highlight: #ffd700;
+    --glow: rgba(74, 144, 226, 0.3);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--primary-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Background Animation */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: linear-gradient(135deg, #0a1128 0%, #1a1f3a 50%, #0f1936 100%);
+}
+
+#particles {
+    width: 100%;
+    height: 100%;
+    opacity: 0.4;
+}
+
+/* Scroll Progress */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    right: 20px;
+    width: 4px;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(180deg, var(--accent-cyan), var(--accent-purple));
+    box-shadow: 0 0 15px var(--accent-cyan);
+    transition: height 0.1s ease;
+}
+
+/* Slides */
+.slide {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.slide.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.content {
+    max-width: 1000px;
+    width: 100%;
+    background: rgba(26, 31, 58, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(74, 144, 226, 0.2);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Hero Section */
+.hero .content {
+    text-align: center;
+    background: rgba(26, 31, 58, 0.5);
+}
+
+.title {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 40px rgba(74, 144, 226, 0.5);
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.author {
+    font-size: 1.1rem;
+    color: var(--accent-cyan);
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* Typography */
+h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--accent-cyan);
+    border-bottom: 2px solid var(--accent-blue);
+    padding-bottom: 0.5rem;
+    text-shadow: 0 0 20px rgba(88, 212, 255, 0.3);
+}
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 1.5rem 0 1rem;
+    color: var(--accent-cyan);
+}
+
+ul {
+    list-style: none;
+    margin-left: 0;
+}
+
+li {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--text-primary);
+}
+
+li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--accent-cyan);
+    font-weight: bold;
+}
+
+/* Highlight Effect */
+.highlight {
+    color: var(--highlight);
+    font-weight: 600;
+    padding: 0 4px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.highlight:hover {
+    background: rgba(255, 215, 0, 0.1);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Diagram Placeholder */
+.diagram-placeholder {
+    margin: 2rem 0;
+    padding: 2rem;
+    background: rgba(10, 17, 40, 0.6);
+    border: 2px dashed var(--accent-blue);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--accent-cyan);
+    box-shadow: 0 0 20px var(--glow), inset 0 0 20px rgba(74, 144, 226, 0.1);
+    transition: all 0.3s ease;
+}
+
+.diagram-placeholder:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 30px rgba(88, 212, 255, 0.4), inset 0 0 30px rgba(88, 212, 255, 0.15);
+    transform: scale(1.02);
+}
+
+.diagram-placeholder.large {
+    padding: 3rem;
+    font-size: 1.3rem;
+}
+
+/* Comparison Table */
+.comparison-table {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background: rgba(10, 17, 40, 0.4);
+    border-radius: 12px;
+    border: 1px solid rgba(74, 144, 226, 0.3);
+}
+
+.comparison-table ul {
+    margin-top: 0.5rem;
+}
+
+.comparison-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(74, 144, 226, 0.2);
+}
+
+.comparison-table th {
+    background: rgba(74, 144, 226, 0.2);
+    color: var(--accent-cyan);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.comparison-table tr:hover {
+    background: rgba(74, 144, 226, 0.05);
+}
+
+/* Case Resolution & Takeaways */
+.case-resolution {
+    background: rgba(74, 144, 226, 0.1);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--accent-cyan);
+}
+
+.case-resolution p {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.key-takeaways {
+    background: rgba(157, 92, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-left: 4px solid var(--accent-purple);
+}
+
+.key-takeaways h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+
+.key-takeaways li {
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+/* Final Slide */
+.final .content {
+    background: rgba(26, 31, 58, 0.85);
+    border: 2px solid var(--accent-purple);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 20px var(--glow);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(88, 212, 255, 0.5);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .title {
+        font-size: 3rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    .content {
+        padding: 2rem;
+    }
+    
+    li {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    h2 {
+        font-size: 1.75rem;
+    }
+    
+    .slide {
+        padding: 2rem 1rem;
+    }
+    
+    .content {
+        padding: 1.5rem;
+    }
+    
+    li {
+        font-size: 0.95rem;
+    }
+    
+    .diagram-placeholder {
+        padding: 1.5rem;
+        font-size: 1rem;
+    }
+    
+    .scroll-progress {
+        right: 10px;
+        width: 3px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .comparison-table table {
+        font-size: 0.85rem;
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.6rem;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-snap-type: y proximity;
+}
+
+.slide {
+    scroll-snap-align: start;
+}

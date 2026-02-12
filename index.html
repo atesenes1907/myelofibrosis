@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myeloproliferatif Neoplazmlar - Akademik Sunum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="presentation.css">
+</head>
+
+<body>
+    <!-- Presentation Mode Toggle -->
+    <button class="toggle-presentation" onclick="togglePresentationMode()">
+        <span id="mode-text">📖 Sunum Modu</span>
+    </button>
+
+    <div class="scroll-progress">
+        <div class="progress-bar"></div>
+    </div>
+    <div class="background-animation"><canvas id="particles"></canvas></div>
+
+    <section class="slide hero" data-section="1">
+        <div class="content">
+            <h1 class="title">Myeloproliferatif Neoplazmlar</h1>
+            <p class="subtitle">Moleküler Mekanizmalar, Tanı ve Tedavi Yaklaşımları</p>
+            <p class="author">Hazırlayan: Mehmet Enes Ateş</p>
+        </div>
+    </section>
+
+    <section class="slide" data-section="2">
+        <div class="content">
+            <h2>Klinik Olgu</h2>
+            <ul>
+                <li>57 yaşında erkek hasta, baş ağrısı ve yorgunluk</li>
+                <li>Fizik muayene: Plethoric yüz, splenomegali</li>
+                <li>Laboratuvar: Hb 18.5 g/dL, Hct %55, Trombosit 580,000/μL</li>
+                <li>Eritropoetin düşük, JAK2 V617F pozitif</li>
+            </ul>
+            <div style="margin-top: 2rem; text-align: center;">
+                <span class="badge warning">JAK2 V617F+</span>
+                <span class="badge negative">EPO ↓</span>
+                <span class="badge positive">Splenomegali</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="3">
+        <div class="content">
+            <h2>MPN Tanımı</h2>
+            <ul>
+                <li><span class="highlight">Myeloproliferatif Neoplazmlar:</span> Hematopoietik kök hücre kaynaklı
+                    klonal hastalıklar</li>
+                <li>Kemik iliğinde artmış proliferasyon</li>
+                <li>Olgun hücrelerin periferik kana fazla salınımı</li>
+                <li>Kronik, yavaş ilerleyen klonal bozukluklar</li>
+            </ul>
+            <div class="diagram-placeholder">
+                <p>🔬 Kemik İliği Proliferasyonu</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="4">
+        <div class="content">
+            <h2>Tarihsel Arka Plan: Dameshek</h2>
+            <ul>
+                <li><span class="highlight">William Dameshek (1951):</span> Myeloproliferatif bozukluklar</li>
+                <li>PV, ET, MF ve KML'yi gruplandırdı</li>
+                <li>Ortak: Artmış hücre üretimi</li>
+                <li>Birbilerine dönüşebilme potansiyeli</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="5">
+        <div class="content">
+            <h2>WHO Klasifikasyonu</h2>
+            <div class="pathway">
+                <div class="pathway-node"
+                    style="grid-column: 1 / -1; background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));">
+                    <div style="font-size: 1.5rem; font-weight: bold; color: #ffd700;">MPN</div>
+                </div>
+                <div class="pathway-node">
+                    <div style="font-weight: bold; color: #f87171; margin-bottom: 0.5rem;">BCR-ABL1+</div>
+                    <div style="font-size: 0.9rem;">KML</div>
+                </div>
+                <div class="pathway-node" style="grid-column: span 3;">
+                    <div style="font-weight: bold; color: #4ade80; margin-bottom: 0.5rem;">BCR-ABL1-</div>
+                    <div style="font-size: 0.85rem; margin-top: 0.5rem;">
+                        PV • ET • PMF
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="6">
+        <div class="content">
+            <h2>Hematopoietik Kök Hücre</h2>
+            <div class="diagram-placeholder large">
+                <p>🧬 Kök Hücre → Progenitör → Matür Hücre</p>
+            </div>
+            <ul>
+                <li>MPN: Kök hücre düzeyinde mutasyon</li>
+                <li>Klonal ekspansiyon</li>
+                <li>Tüm miyeloid seri etkilenir</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="7">
+        <div class="content">
+            <h2>Normal JAK-STAT Sinyali</h2>
+            <div class="diagram-placeholder large">
+                <p>📡 Sitokin → Reseptör → JAK → STAT → Nükleus</p>
+            </div>
+            <ul>
+                <li><span class="highlight">JAK:</span> Sitoplazmik tirozin kinaz</li>
+                <li>STAT proteinlerini fosforile eder</li>
+                <li>Hücre proliferasyonu kontrolü</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="8">
+        <div class="content">
+            <h2>JAK2 Yapısı</h2>
+            <ul>
+                <li>9. kromozomda (9p24)</li>
+                <li>JH1: Kinase domain (katalitik)</li>
+                <li><span class="highlight">JH2:</span> Pseudokinase (otoinhibisyon)</li>
+                <li>JH2 mutasyonları → konstitütif aktivasyon</li>
+            </ul>
+            <div class="diagram-placeholder">
+                <p>🧪 JAK2 Protein</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="9">
+        <div class="content">
+            <h2>JAK2 V617F Mutasyonu</h2>
+            <ul>
+                <li><span class="highlight">Ekzon 14:</span> Val → Phe (617)</li>
+                <li>Otoinhibisyonu bozar</li>
+                <li>Sitokin bağımsız aktivasyon</li>
+                <li>PV %95-98, ET %50-60, PMF %50-60</li>
+                <li>Homozigot daha agresif</li>
+            </ul>
+            <div class="diagram-placeholder">
+                <p>⚡ Konstitütif Aktivasyon</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="10">
+        <div class="content">
+            <h2>CALR Mutasyonu</h2>
+            <ul>
+                <li><span class="highlight">Calreticulin:</span> ER şaperon proteini</li>
+                <li>Ekzon 9 frameshift (Tip 1: 52bp del, Tip 2: 5bp ins)</li>
+                <li>MPL ile anormal etkileşim</li>
+                <li>JAK2-neg ET %15-24, PMF %25-35</li>
+                <li>Daha iyi prognoz</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="11">
+        <div class="content">
+            <h2>MPL Mutasyonu</h2>
+            <ul>
+                <li><span class="highlight">MPL:</span> Trombopoetin reseptörü</li>
+                <li>Ekzon 10: W515L, W515K</li>
+                <li>TPO bağımsız aktivasyon</li>
+                <li>ET %3-5, PMF %5-10</li>
+                <li>Megakaryosit proliferasyonu</li>
+            </ul>
+            <div class="diagram-placeholder">
+                <p>🎯 MPL Aktivasyonu</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="12">
+        <div class="content">
+            <h2>Moleküler Yolaklar</h2>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="process-icon">🧬</div>
+                    <div class="process-label">JAK2 V617F</div>
+                    <div style="font-size: 0.8rem; margin-top: 0.5rem;">Direkt kinaz</div>
+                </div>
+                <div class="process-step">
+                    <div class="process-icon">🔬</div>
+                    <div class="process-label">CALR</div>
+                    <div style="font-size: 0.8rem; margin-top: 0.5rem;">MPL aracılı</div>
+                </div>
+                <div class="process-step">
+                    <div class="process-icon">🎯</div>
+                    <div class="process-label">MPL</div>
+                    <div style="font-size: 0.8rem; margin-top: 0.5rem;">Reseptör</div>
+                </div>
+                <div class="process-step"
+                    style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1)); border-color: #ffd700;">
+                    <div class="process-icon">⚡</div>
+                    <div class="process-label" style="color: #ffd700;">JAK-STAT</div>
+                    <div style="font-size: 0.8rem; margin-top: 0.5rem; color: #ffd700;">Ortak Yolak</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="13">
+        <div class="content">
+            <h2>BCR-ABL Keşfi</h2>
+            <div class="timeline">
+                <div class="timeline-item" style="animation-delay: 0.1s;">
+                    <div class="timeline-marker"></div>
+                    <strong style="color: #58d4ff;">1960:</strong> Philadelphia kromozomu keşfedildi
+                </div>
+                <div class="timeline-item" style="animation-delay: 0.3s;">
+                    <div class="timeline-marker"></div>
+                    <strong style="color: #58d4ff;">1973:</strong> t(9;22) translokasyonu tanımlandı
+                </div>
+                <div class="timeline-item" style="animation-delay: 0.5s;">
+                    <div class="timeline-marker"></div>
+                    <strong style="color: #58d4ff;">1984:</strong> BCR-ABL füzyon geni karakterize edildi
+                </div>
+                <div class="timeline-item" style="animation-delay: 0.7s;">
+                    <div class="timeline-marker" style="background: #ffd700;"></div>
+                    <strong style="color: #ffd700;">2001:</strong> İmatinib - İlk hedefe yönelik tedavi!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="14">
+        <div class="content">
+            <h2>Kronik Myeloid Lösemi</h2>
+            <ul>
+                <li>İnsidans: 1-2/100,000</li>
+                <li>Median yaş: 65</li>
+                <li>Splenomegali %50</li>
+                <li>Lökositoz (50,000-200,000)</li>
+                <li>Tanı: BCR-ABL1 pozitif</li>
+            </ul>
+            <div class="diagram-placeholder">
+                <p>🔬 Periferik Yayma</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="15">
+        <div class="content">
+            <h2>Philadelphia Kromozomu</h2>
+            <div class="diagram-placeholder large">
+                <p>🧬 t(9;22) → BCR-ABL1</p>
+                <p style="margin-top:1rem;font-size:0.9rem">9q34 + 22q11 = Ph'</p>
+            </div>
+            <ul>
+                <li>p210 (KML %95)</li>
+                <li>p190 (ALL, agresif KML)</li>
+                <li>Konstitütif tirozin kinaz</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="16">
+        <div class="content">
+            <h2>KML Fazları</h2>
+            <ul>
+                <li><span class="highlight">Kronik (%85-90):</span> Blast <10%< /li>
+                <li><span class="highlight">Aksellere (%5-10):</span> Blast 10-19%</li>
+                <li><span class="highlight">Blast Krizi (<5%):< /span> Blast ≥20%</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="17">
+        <div class="content">
+            <h2>KML Tedavisi: TKI</h2>
+            <ul>
+                <li><span class="highlight">1. Nesil:</span> İmatinib</li>
+                <li><span class="highlight">2. Nesil:</span> Dasatinib, Nilotinib</li>
+                <li><span class="highlight">3. Nesil:</span> Ponatinib</li>
+                <li>Hedef: DMR (BCR-ABL <0.01%)< /li>
+                <li>5 yıl sağkalım %90</li>
+            </ul>
+            <div class="diagram-placeholder">
+                <p>💊 ATP Blokajı</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="18">
+        <div class="content">
+            <h2>Ph-Negatif MPN'ler</h2>
+            <ul>
+                <li>Klasik: PV, ET, PMF</li>
+                <li>2005: JAK2 V617F keşfi</li>
+                <li>2013: CALR, MPL</li>
+                <li>Ortak: JAK-STAT aktivasyonu</li>
+                <li>Tedavi: Sitoredüktif, JAK inhibitörleri</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="19">
+        <div class="content">
+            <h2>Polisitemia Vera</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; margin: 2rem 0;">
+                <div class="stat-card">
+                    <span class="stat-value">95-98%</span>
+                    <span class="stat-label">JAK2 V617F+</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">60-65</span>
+                    <span class="stat-label">Median Yaş</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">0.5-2</span>
+                    <span class="stat-label">İnsidans/100K</span>
+                </div>
+            </div>
+            <ul>
+                <li>Artmış <span class="highlight">eritrosit kitlesi</span> (eritrositoz)</li>
+                <li>Genellikle lökositoz ve trombositoz eşlik eder</li>
+                <li>Panmyeloz - tüm hücre serileri artmış</li>
+                <li>JAK2 negatif: Ekzon 12 mutasyonları araştırılmalı</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="20">
+        <div class="content">
+            <h2>PV Patofizyoloji</h2>
+            <div class="diagram-placeholder">
+                <p>🔴 EPO-bağımsız eritroid proliferasyon</p>
+            </div>
+            <ul>
+                <li>EPO bağımsızlığı</li>
+                <li>Serum EPO düşük</li>
+                <li>Artmış viskozite → tromboz</li>
+                <li>Hiperurisemi, kaşıntı</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="21">
+        <div class="content">
+            <h2>PV Klinik Bulgular</h2>
+            <ul>
+                <li>Hiperviskozite: Baş ağrısı, vertigo</li>
+                <li><span class="highlight">Plethora:</span> Kırmızı yüz</li>
+                <li>Pruritis (%40)</li>
+                <li>Splenomegali (%75)</li>
+                <li>Tromboz: DVT, MI, CVA, Budd-Chiari</li>
+                <li>Kanama komplikasyonları</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="22">
+        <div class="content">
+            <h2>PV Tanı Kriterleri (WHO 2016)</h2>
+            <div class="comparison-table">
+                <h3>Majör:</h3>
+                <ul>
+                    <li>1. Hb >16.5 (E), >16 (K) veya Hct >49% (E), >48% (K)</li>
+                    <li>2. Kemik iliği: Hipersellülarite, panmyeloz</li>
+                    <li>3. JAK2 V617F veya Ekzon 12</li>
+                </ul>
+                <h3>Minör:</h3>
+                <ul>
+                    <li>1. EPO düşük</li>
+                </ul>
+                <p style="margin-top:1rem"><strong>Tanı:</strong> 3 majör VEYA 2 majör + 1 minör</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="23">
+        <div class="content">
+            <h2>PV Komplikasyonları</h2>
+            <ul>
+                <li><span class="highlight">Tromboz (%25-30):</span> En önemli neden</li>
+                <li style="margin-left:2rem">Arteriyel: MI, CVA</li>
+                <li style="margin-left:2rem">Venöz: DVT, Budd-Chiari</li>
+                <li>Post-PV Myelofibrozis (%10-15)</li>
+                <li>AML Transformasyonu (%2-5)</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="24">
+        <div class="content">
+            <h2>Esansiyel Trombositemi</h2>
+            <ul>
+                <li>İnsidans: 1-2/100,000</li>
+                <li>Median yaş: 50-60</li>
+                <li>Trombositoz >450,000</li>
+                <li>JAK2 %50-60, CALR %20-25, MPL %3-5</li>
+                <li>CALR: Genç, yüksek PLT, düşük tromboz</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="25">
+        <div class="content">
+            <h2>ET Patofizyoloji</h2>
+            <div class="diagram-placeholder">
+                <p>🩸 Megakaryosit → Trombositoz</p>
+            </div>
+            <ul>
+                <li>Megakaryosit ekspansiyonu</li>
+                <li>JAK-STAT aktivasyonu</li>
+                <li>Tromboz ve kanama riski</li>
+                <li>Acquired vWD (PLT >1,000,000)</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="26">
+        <div class="content">
+            <h2>ET Klinik</h2>
+            <ul>
+                <li>Asemptomatik (%25-50)</li>
+                <li>Eritromelalji, baş ağrısı</li>
+                <li>Tromboz (%10-25)</li>
+                <li>Kanama (%5-10)</li>
+                <li>Hafif splenomegali</li>
+                <li>Gebelik komplikasyonları</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="27">
+        <div class="content">
+            <h2>ET Risk Stratifikasyonu</h2>
+            <div class="comparison-table">
+                <ul>
+                    <li><span class="highlight">Yüksek:</span> Yaş >60 VEYA Önceki tromboz</li>
+                    <li><span class="highlight">Orta:</span> Yaş >60 VEYA JAK2+</li>
+                    <li><span class="highlight">Düşük:</span> Yaş ≤60, JAK2-, tromboz yok</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="28">
+        <div class="content">
+            <h2>Primer Myelofibrozis</h2>
+            <ul>
+                <li>İnsidans: 0.3-1.5/100,000</li>
+                <li>Median yaş: 65-70</li>
+                <li>Kemik iliği fibrozisi</li>
+                <li>JAK2 %50-60, CALR %20-25, MPL %5-10</li>
+                <li>En semptomatik MPN</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="29">
+        <div class="content">
+            <h2>PMF Patogenezi</h2>
+            <div class="diagram-placeholder large">
+                <p>⚡ Megakaryosit → TGF-β, PDGF → Fibrozis</p>
+            </div>
+            <ul>
+                <li>Reaktif fibrozis (fibroblast klonal değil)</li>
+                <li>Sitokin salınımı → kollajen depozizyonu</li>
+                <li>Ekstrameduller hematopoez</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="30">
+        <div class="content">
+            <h2>PMF Periferik Yayma</h2>
+            <div class="diagram-placeholder large">
+                <p>🔬 Tear Drop RBC (Dakryosit)</p>
+                <p style="margin-top:1rem;font-size:0.9rem">Lökoerithroblastik tablo</p>
+            </div>
+            <ul>
+                <li>Dakryositler (teardrop)</li>
+                <li>NRBC + immatur granülositler</li>
+                <li>Anizositoz, poikilositoz</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="31">
+        <div class="content">
+            <h2>PMF Splenomegali</h2>
+            <ul>
+                <li>Ekstrameduller hematopoez</li>
+                <li>Masif splenomegali (%90)</li>
+                <li>Portal hipertansiyon</li>
+                <li>Splenik infarkt riski</li>
+                <li>Hepatomegali (%50)</li>
+            </ul>
+            <div class="diagram-placeholder">
+                <p>🫀 Masif Splenomegali</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="32">
+        <div class="content">
+            <h2>MPN Karşılaştırması</h2>
+            <div class="comparison-table large">
+                <table>
+                    <tr>
+                        <th></th>
+                        <th>PV</th>
+                        <th>ET</th>
+                        <th>PMF</th>
+                        <th>KML</th>
+                    </tr>
+                    <tr>
+                        <td>Moleküler</td>
+                        <td>JAK2 %95</td>
+                        <td>JAK2 %50</td>
+                        <td>JAK2 %50</td>
+                        <td>BCR-ABL</td>
+                    </tr>
+                    <tr>
+                        <td>Hb</td>
+                        <td>↑↑↑</td>
+                        <td>N/↑</td>
+                        <td>N/↓</td>
+                        <td>N/↓</td>
+                    </tr>
+                    <tr>
+                        <td>WBC</td>
+                        <td>↑</td>
+                        <td>N/↑</td>
+                        <td>↑</td>
+                        <td>↑↑↑</td>
+                    </tr>
+                    <tr>
+                        <td>PLT</td>
+                        <td>↑</td>
+                        <td>↑↑↑</td>
+                        <td>±</td>
+                        <td>↑/N</td>
+                    </tr>
+                    <tr>
+                        <td>Dalak</td>
+                        <td>+</td>
+                        <td>+/-</td>
+                        <td>+++</td>
+                        <td>++</td>
+                    </tr>
+                    <tr>
+                        <td>Prognoz</td>
+                        <td>İyi</td>
+                        <td>Çok İyi</td>
+                        <td>Kötü</td>
+                        <td>İyi(TKI)</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="33">
+        <div class="content">
+            <h2>MPN vs MDS</h2>
+            <div class="comparison-table">
+                <h3>MPN:</h3>
+                <ul>
+                    <li>Artmış hücre (proliferasyon)</li>
+                    <li>Matür hücreler</li>
+                    <li>JAK2, CALR, BCR-ABL</li>
+                </ul>
+                <h3>MDS:</h3>
+                <ul>
+                    <li>Azalmış hücre (ineffective)</li>
+                    <li>Displazi</li>
+                    <li>SF3B1, TET2, ASXL1</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="34">
+        <div class="content">
+            <h2>PV vs Sekonder Eritrositoz</h2>
+            <div class="comparison-table">
+                <h3>PV:</h3>
+                <ul>
+                    <li>JAK2 pozitif</li>
+                    <li>EPO düşük</li>
+                    <li>Splenomegali</li>
+                    <li>Panmyeloz</li>
+                </ul>
+                <h3>Sekonder:</h3>
+                <ul>
+                    <li>JAK2 negatif</li>
+                    <li>EPO yüksek</li>
+                    <li>Hipoksi, tümör</li>
+                    <li>Sadece eritrosit</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="35">
+        <div class="content">
+            <h2>Tromboz Mekanizmaları</h2>
+            <ul>
+                <li>Hiperviskozite</li>
+                <li>Trombosit aktivasyonu</li>
+                <li>Lökosit-platelet agregasyon</li>
+                <li>Endotelyal aktivasyon</li>
+                <li>Acquired thrombofilia</li>
+            </ul>
+            <div class="diagram-placeholder">
+                <p>🩸 Multifaktöriyel</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="36">
+        <div class="content">
+            <h2>AML Transformasyonu</h2>
+            <ul>
+                <li>Blast ≥20%</li>
+                <li>Risk: PV %2-5, ET %1-3, PMF %8-20</li>
+                <li>Risk: Yaş, sitotoksik ajan</li>
+                <li>Ek mutasyonlar: TP53, ASXL1</li>
+                <li>Prognoz çok kötü</li>
+                <li>Tedavi: Kemoterapi, allo-KİT</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="37">
+        <div class="content">
+            <h2>Tedavi Prensipleri</h2>
+            <ul>
+                <li>Risk-adapted tedavi</li>
+                <li><span class="highlight">PV:</span> Flebotomi (Hct <45%), aspirin, hidroksüüre</li>
+                <li><span class="highlight">ET:</span> Aspirin (düşük risk), sitoredüksiyon (yüksek risk)</li>
+                <li><span class="highlight">PMF:</span> JAK inhibitörleri, allo-KİT</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide" data-section="38">
+        <div class="content">
+            <h2>JAK İnhibitörleri</h2>
+            <ul>
+                <li><span class="highlight">Ruxolitinib:</span> JAK1/2 inhibitörü</li>
+                <li>PMF, hidroksiüre-dirençli PV</li>
+                <li>Splenomegali azalması, semptom kontrolü</li>
+                <li>Yan etki: Sitopeni, enfeksiyon</li>
+                <li>Yeni: Fedratinib, pacritinib</li>
+            </ul>
+            <div class="diagram-placeholder">
+                <p>💊 JAK İnhibisyonu</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" data-section="39">
+        <div class="content">
+            <h2>Kök Hücre Nakli</h2>
+            <ul>
+                <li>Tek küratif tedavi</li>
+                <li>Endikasyon: Genç, yüksek risk PMF</li>
+                <li>Skor: DIPSS, DIPSS-plus</li>
+                <li>TRM: %15-30</li>
+                <li>5-yıl sağkalım: %40-60</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide final" data-section="40">
+        <div class="content">
+            <h2>Olgu Çözümü ve Ana Mesajlar</h2>
+            <div class="case-resolution">
+                <p><strong>Tanı: Polisitemia Vera</strong></p>
+                <p>Tedavi: Flebotomi, aspirin, hidroksüüre</p>
+            </div>
+            <div class="key-takeaways">
+                <h3>🎯 Ana Mesajlar:</h3>
+                <ul>
+                    <li>MPN'ler klonal kök hücre hastalıkları</li>
+                    <li>JAK-STAT ortak patofizyoloji</li>
+                    <li>Tromboz en önemli morbidite</li>
+                    <li>Risk-adapted tedavi</li>
+                    <li>Transformasyon riski</li>
+                    <li>Hedefe yönelik tedaviler</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <script src="presentation-content.js"></script>
+    <script src="diagrams.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

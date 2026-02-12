@@ -1,0 +1,531 @@
+/* Animated SVG Container */
+.svg-diagram {
+    width: 100%;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: rgba(10, 17, 40, 0.6);
+    border: 2px solid var(--accent-blue);
+    border-radius: 12px;
+    box-shadow: 0 0 20px var(--glow), inset 0 0 20px rgba(74, 144, 226, 0.1);
+}
+
+.svg-diagram svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 10px rgba(88, 212, 255, 0.3));
+}
+
+/* Pulsing Animation */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes flow {
+    0% {
+        stroke-dashoffset: 1000;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 5px rgba(88, 212, 255, 0.5));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 15px rgba(88, 212, 255, 0.9));
+    }
+}
+
+/* Particle flow animation */
+@keyframes particle-flow {
+    0% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+}
+
+/* Rotation animation for molecular structures */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* DNA helix animation */
+@keyframes helix {
+    0% {
+        transform: translateY(0) rotateX(0deg);
+    }
+
+    100% {
+        transform: translateY(-100%) rotateX(360deg);
+    }
+}
+
+/* Cell division animation */
+@keyframes divide {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(20px);
+    }
+}
+
+/* Fade in sequence for multi-step diagrams */
+@keyframes fade-in-sequence {
+    0% {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Enhanced diagram placeholder with icon */
+.diagram-placeholder.animated {
+    position: relative;
+    overflow: hidden;
+}
+
+.diagram-placeholder.animated::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(88, 212, 255, 0.2), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* Icon animations in placeholders */
+.icon-large {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Comparison table enhanced animations */
+.comparison-table.animated tr {
+    animation: slide-in-left 0.5s ease forwards;
+    opacity: 0;
+}
+
+.comparison-table.animated tr:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.comparison-table.animated tr:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.comparison-table.animated tr:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.comparison-table.animated tr:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.comparison-table.animated tr:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.comparison-table.animated tr:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+.comparison-table.animated tr:nth-child(7) {
+    animation-delay: 0.7s;
+}
+
+@keyframes slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Process flow visualization */
+.process-flow {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin: 2rem 0;
+    padding: 2rem;
+    background: rgba(10, 17, 40, 0.4);
+    border-radius: 12px;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.process-step {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: rgba(74, 144, 226, 0.1);
+    border: 2px solid var(--accent-blue);
+    border-radius: 10px;
+    position: relative;
+    animation: fade-in-up 0.6s ease forwards;
+    opacity: 0;
+}
+
+.process-step:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.process-step:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.process-step:nth-child(3) {
+    animation-delay: 0.5s;
+}
+
+.process-step:nth-child(4) {
+    animation-delay: 0.7s;
+}
+
+.process-step:nth-child(5) {
+    animation-delay: 0.9s;
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.process-step::after {
+    content: '→';
+    position: absolute;
+    right: -1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    color: var(--accent-cyan);
+    animation: arrow-pulse 2s infinite;
+}
+
+.process-step:last-child::after {
+    display: none;
+}
+
+@keyframes arrow-pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: translateY(-50%) translateX(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-50%) translateX(5px);
+    }
+}
+
+.process-label {
+    font-weight: 600;
+    color: var(--accent-cyan);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.process-icon {
+    font-size: 2.5rem;
+    margin: 0.5rem 0;
+    display: block;
+}
+
+/* Molecular pathway visualization */
+.pathway {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+    padding: 2rem;
+    background: rgba(10, 17, 40, 0.4);
+    border-radius: 12px;
+}
+
+.pathway-node {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.2), rgba(157, 92, 255, 0.2));
+    border: 2px solid var(--accent-purple);
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+    animation: node-appear 0.5s ease forwards;
+    opacity: 0;
+}
+
+.pathway-node:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(157, 92, 255, 0.4);
+}
+
+@keyframes node-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.pathway-node:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.pathway-node:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.pathway-node:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.pathway-node:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+/* Statistics cards */
+.stat-card {
+    display: inline-block;
+    padding: 1rem 1.5rem;
+    margin: 0.5rem;
+    background: linear-gradient(135deg, rgba(88, 212, 255, 0.15), rgba(74, 144, 226, 0.15));
+    border: 1px solid var(--accent-cyan);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(88, 212, 255, 0.3);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Clinical features badges */
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin: 0.3rem;
+    background: rgba(74, 144, 226, 0.2);
+    border: 1px solid var(--accent-blue);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.badge:hover {
+    background: rgba(74, 144, 226, 0.3);
+    transform: translateY(-2px);
+}
+
+.badge.positive {
+    border-color: #4ade80;
+    color: #4ade80;
+}
+
+.badge.negative {
+    border-color: #f87171;
+    color: #f87171;
+}
+
+.badge.warning {
+    border-color: var(--highlight);
+    color: var(--highlight);
+}
+
+/* Timeline visualization */
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+    margin: 2rem 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent-cyan), var(--accent-purple));
+}
+
+.timeline-item {
+    margin-bottom: 2rem;
+    position: relative;
+    animation: timeline-fade-in 0.6s ease forwards;
+    opacity: 0;
+}
+
+.timeline-item:nth-child(odd) {
+    padding-right: 50%;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    padding-left: 50%;
+    text-align: left;
+}
+
+@keyframes timeline-fade-in {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.timeline-marker {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: var(--accent-cyan);
+    border: 3px solid var(--primary-bg);
+    border-radius: 50%;
+    animation: marker-pulse 2s infinite;
+}
+
+@keyframes marker-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(88, 212, 255, 0.7);
+    }
+
+    50% {
+        box-shadow: 0 0 0 10px rgba(88, 212, 255, 0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .process-flow {
+        flex-direction: column;
+    }
+
+    .process-step::after {
+        content: '↓';
+        right: 50%;
+        top: auto;
+        bottom: -2rem;
+        transform: translateX(50%);
+    }
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        padding-left: 60px;
+        padding-right: 0;
+        text-align: left;
+    }
+}
